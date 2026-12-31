@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEAVEM STORE | Austerity Roblox</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#202020;--line:#333;--muted:#aaa;--white:#f5f5f5;--accent:#d8d8d8;--green:#56d68b;--red:#ff6666}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#333 0,#111 35%,#080808 75%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:28px 6vw 22px;border-bottom:1px solid #292929;background:#0b0b0beF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.top{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;font-size:clamp(24px,4vw,38px);letter-spacing:3px}.brand span{color:#888}.sub{font-size:11px;color:#888;letter-spacing:4px;margin-top:5px}
+nav{display:flex;gap:10px;flex-wrap:wrap}button,.btn{border:1px solid #555;background:#242424;color:white;padding:12px 17px;border-radius:8px;font-weight:800;cursor:pointer;transition:.2s;text-decoration:none}button:hover,.btn:hover{background:#393939;transform:translateY(-2px)}.primary{background:#eee;color:#111;border-color:#eee}.primary:hover{background:white}.wrap{max-width:1200px;margin:34px auto;padding:0 22px}
+.hero{border:1px solid #333;border-radius:18px;padding:34px;background:linear-gradient(120deg,#202020,#101010 65%);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #555;border-radius:50%;right:-70px;top:-100px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff05}.eyebrow{color:#999;font-size:12px;letter-spacing:4px;font-weight:bold}.hero h1{font-size:clamp(32px,6vw,58px);margin:12px 0 8px;letter-spacing:2px}.hero p{color:#aaa;max-width:580px;line-height:1.6}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:35px 0 18px}.section-head h2{margin:0;font-size:25px}.section-head small{color:#888}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}.item{background:linear-gradient(145deg,#1d1d1d,#111);border:1px solid #303030;border-radius:13px;padding:16px;position:relative;overflow:hidden;transition:.2s}.item:hover{border-color:#777;transform:translateY(-3px)}.art{height:118px;display:grid;place-items:center;background:radial-gradient(ellipse,#333,#181818 70%);border-radius:9px;margin-bottom:13px;overflow:hidden}.weapon{font-size:64px;filter:grayscale(1);display:inline-block;animation:float 2.6s ease-in-out infinite;transform-origin:center}@keyframes float{0%,100%{transform:translateY(2px) rotate(-7deg)}50%{transform:translateY(-7px) rotate(7deg)}}.item:nth-child(3n) .weapon{animation-delay:.4s}.item h3{font-size:15px;margin:0 0 7px}.price{font-weight:900;color:var(--green);font-size:20px}.item button{width:100%;margin-top:13px;padding:10px}.cartbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#171717;border:1px solid #333;border-radius:12px;padding:16px;margin-top:22px}.cartbar strong{font-size:18px}.muted{color:#999;font-size:13px}.status{display:inline-flex;align-items:center;gap:7px;border:1px solid #3a3a3a;border-radius:30px;padding:7px 11px;color:#bbb;font-size:12px}.dot{width:8px;height:8px;background:var(--green);border-radius:50%}.dot.off{background:var(--red)}.admin{display:none;background:#151515;border:1px solid #444;border-radius:14px;padding:20px;margin-top:25px}.admin.show{display:block}.admin input,.order input,.order textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#090909;color:white;margin:8px 0 12px}.admin-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.order{margin-top:25px;background:#151515;border:1px solid #333;border-radius:14px;padding:20px}.order textarea{min-height:75px;resize:vertical}.notice{font-size:12px;color:#888;line-height:1.5;margin-top:12px}.empty{color:#888;font-size:14px}.selected{font-size:13px;color:#bbb;line-height:1.7}.remove{padding:3px 8px;margin-left:8px;font-size:11px}footer{text-align:center;color:#666;font-size:12px;padding:35px 15px;border-top:1px solid #222;margin-top:50px}
+@media(max-width:600px){header{padding:18px}.top{align-items:flex-start;flex-direction:column}.hero{padding:25px}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">HEAVEM <span>STORE</span></div><div class="sub">AUSTERITY • ROBLOX</div></div><nav><a class="btn primary" href="#catalogo">PEDIDO AQUI</a><button onclick="document.getElementById('admin').classList.toggle('show')">ÁREA ADM</button></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">EQUIPAMENTOS • ARMAMENTO • AUSTERITY</div><h1>SUA PRÓXIMA<br>COMPRA COMEÇA AQUI.</h1><p>Escolha os itens disponíveis, monte seu pedido e envie sua solicitação para a equipe da HEAVEM STORE.</p><span class="status"><i class="dot" id="statusDot"></i><b id="statusText">VENDAS ABERTAS</b></span></section>
+<div class="section-head" id="catalogo"><div><h2>CATÁLOGO</h2><small>Selecione os itens para adicionar ao pedido.</small></div><span class="muted" id="count">0 itens selecionados</span></div>
+<div class="grid" id="grid"></div>
+<section class="cartbar"><div><strong>Seu pedido</strong><div class="muted" id="total">Total: $0</div></div><button class="primary" onclick="document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">FINALIZAR PEDIDO</button></section>
+<section class="order" id="pedido"><h2>PEDIDO AQUI</h2><div id="selected" class="selected empty">Nenhum item selecionado ainda.</div><label for="player">Seu nick no Roblox</label><input id="player" maxlength="40" placeholder="Digite seu nick no Roblox"><label for="extra">Observações (opcional)</label><textarea id="extra" maxlength="500" placeholder="Informações adicionais..."></textarea><button class="primary" onclick="sendOrder()">ENVIAR PEDIDO</button><p class="notice" id="feedback">O pedido será encaminhado à equipe da loja.</p></section>
+<section class="admin" id="admin"><h2>PAINEL ADMINISTRATIVO</h2><p class="muted">Digite a senha para acessar os controles.</p><div id="login"><input type="password" id="pass" placeholder="Senha de administrador"><button onclick="login()">ENTRAR</button><p class="notice" id="loginMsg"></p></div><div id="controls" style="display:none"><div class="admin-row"><strong>Status das vendas:</strong><span id="adminStatus" class="status">ABERTAS</span><button onclick="toggleSales()">ALTERAR STATUS</button></div><p class="notice">A alteração vale nesta página enquanto ela estiver aberta. Para um painel administrativo realmente protegido e compartilhado, use um servidor com autenticação.</p><button onclick="logout()">SAIR</button></div></section>
+</main>
+<footer>HEAVEM STORE • Loja de itens para Austerity no Roblox</footer>
+<script>
+const products=[
+["PISTOLA",800,"🔫"],["PISTOLA PESADA",1100,"🔫"],["PISTOLA SILENCIADA",1200,"🔫"],["TARÂNTULA (SMG)",1300,"🔫"],["REVOLVER",1500,"🔫"],["UZI",1670,"🔫"],["MP5",1800,"🔫"],["AÇÃO DE ALAVANCA",2100,"🪶"],["FUZIL",2600,"🔫"],["SHOTGUN",2800,"🔫"],["COLETE PESADO",500,"🦺"],["CORTADO",2100,"🔫"],["FUZIL TAIGA",3600,"🔫"],["FUZIL PESADO",6000,"🔫"],["M1 GARAND",7800,"🔫"],["RPG",13000,"🚀"],["HEAVY SNIPER",22000,"🎯"]
+];
+let cart={},salesOpen=true,admin=false;
+const grid=document.getElementById('grid');
+products.forEach((p,i)=>{const el=document.createElement('article');el.className='item';el.innerHTML=`<div class="art"><span class="weapon">${p[2]}</span></div><h3>${p[0]}</h3><div class="price">$${p[1].toLocaleString('pt-BR')}</div><button onclick="add(${i})">ADICIONAR AO PEDIDO</button>`;grid.appendChild(el)});
+function add(i){if(!salesOpen){alert('As vendas estão fechadas no momento.');return}cart[i]=(cart[i]||0)+1;renderCart()}
+function removeItem(i){if(cart[i]>1)cart[i]--;else delete cart[i];renderCart()}
+function renderCart(){let ids=Object.keys(cart),total=ids.reduce((s,k)=>s+products[k][1]*cart[k],0);document.getElementById('count').textContent=ids.reduce((s,k)=>s+cart[k],0)+' itens selecionados';document.getElementById('total').textContent='Total: $'+total.toLocaleString('pt-BR');document.getElementById('selected').innerHTML=ids.length?ids.map(k=>`${products[k][0]} × ${cart[k]} — $${(products[k][1]*cart[k]).toLocaleString('pt-BR')} <button class="remove" onclick="removeItem(${k})">−</button>`).join('<br>'):'Nenhum item selecionado ainda.'}
+function updateStatus(){document.getElementById('statusText').textContent=salesOpen?'VENDAS ABERTAS':'VENDAS FECHADAS';document.getElementById('statusDot').classList.toggle('off',!salesOpen);document.getElementById('adminStatus').textContent=salesOpen?'ABERTAS':'FECHADAS'}
+function login(){if(document.getElementById('pass').value==='674261'){admin=true;document.getElementById('login').style.display='none';document.getElementById('controls').style.display='block';document.getElementById('loginMsg').textContent='';}else document.getElementById('loginMsg').textContent='Senha incorreta.'}
+function logout(){admin=false;document.getElementById('login').style.display='block';document.getElementById('controls').style.display='none';document.getElementById('pass').value=''}
+function toggleSales(){if(!admin)return;salesOpen=!salesOpen;updateStatus()}
+async function sendOrder(){
+ const ids=Object.keys(cart),nick=document.getElementById('player').value.trim(),extra=document.getElementById('extra').value.trim(),feedback=document.getElementById('feedback');
+ if(!salesOpen){feedback.textContent='As vendas estão fechadas no momento.';return}
+ if(!ids.length){feedback.textContent='Adicione pelo menos um item ao pedido.';return}
+ if(!nick){feedback.textContent='Digite seu nick no Roblox.';return}
+ const lines=ids.map(k=>`${products[k][0]} x${cart[k]} — $${(products[k][1]*cart[k]).toLocaleString('pt-BR')}`);
+ const total=ids.reduce((s,k)=>s+products[k][1]*cart[k],0);
+ const payload={content:"🛒 **NOVO PEDIDO — HEAVEM STORE**",embeds:[{title:"Pedido recebido",color:8421504,fields:[{name:"Nick Roblox",value:nick},{name:"Itens",value:lines.join("\n")},{name:"Total",value:"$"+total.toLocaleString('pt-BR')},{name:"Observações",value:extra||"Nenhuma"}],footer:{text:"HEAVEM STORE • Austerity Roblox"}}]};
+ // Configure um endpoint de servidor seguro em ORDER_ENDPOINT. Não coloque um webhook secreto no HTML público.
+ const ORDER_ENDPOINT="COLOQUE_AQUI_A_URL_DO_SEU_BACKEND_SEGURO";
+ if(ORDER_ENDPOINT.startsWith("COLOQUE_")){feedback.textContent='A loja ainda precisa configurar o envio seguro. Veja as instruções que acompanham o arquivo.';return}
+ try{const r=await fetch(ORDER_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw new Error();feedback.textContent='Pedido enviado!';cart={};renderCart()}catch(e){feedback.textContent='Não foi possível enviar. Tente novamente mais tarde.'}
+}
+updateStatus();renderCart();
+</script>
+</body></html>
